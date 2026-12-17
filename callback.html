@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Kết nối TikTok · DK Studio Uploader</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>Kết nối TikTok</h1><p class="sub">DK Studio Uploader · TikTok authorization</p>
+<div id="ok" hidden><p>Đã cấp quyền. Chép mã dưới đây và dán vào DK Studio (lệnh <code>omni</code> đang chờ).<br><em>Authorization complete. Copy this code back into DK Studio.</em></p>
+<p><input id="code" readonly style="width:100%;font:15px monospace;padding:10px;border:1px solid #d8cfbf;border-radius:8px;background:#fff"></p>
+<p><button id="copy" style="padding:10px 18px;border:0;border-radius:8px;background:#966c3e;color:#fff;font-size:15px;cursor:pointer">Chép mã / Copy</button>
+<span id="done" style="margin-left:10px;color:#6b6f80"></span></p>
+<p style="color:#6b6f80;font-size:.9rem">Mã chỉ dùng một lần và hết hạn sau vài phút. Trang này không gửi mã đi đâu.<br>The code is single-use, expires in minutes and is never sent anywhere by this page.</p></div>
+<div id="err" hidden><p>Không nhận được mã cấp quyền. / Authorization was not completed.</p><p id="errmsg" style="color:#a04040"></p></div>
+<script>
+const p=new URLSearchParams(location.search);const c=p.get("code");
+if(c){document.getElementById("ok").hidden=false;const i=document.getElementById("code");i.value=c+(p.get("state")?"  state="+p.get("state"):"");
+document.getElementById("copy").onclick=async()=>{await navigator.clipboard.writeText(c);document.getElementById("done").textContent="Đã chép / Copied";};
+history.replaceState(null,"",location.pathname);}
+else{document.getElementById("err").hidden=false;document.getElementById("errmsg").textContent=(p.get("error")||"")+" "+(p.get("error_description")||"");}
+</script></main></body></html>
