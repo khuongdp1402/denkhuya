@@ -6,7 +6,7 @@
 <script>
 document.getElementById("connect").onclick=function(e){e.preventDefault();
 const st=crypto.getRandomValues(new Uint32Array(4)).join("-");sessionStorage.setItem("tt_state",st);
-const q=new URLSearchParams({client_key:"sbawmxk50jbhbin3ne",scope:"user.info.basic,video.upload",response_type:"code",
+const q=new URLSearchParams({client_key:"sbawmxk50jbhbin3ne",scope:"user.info.basic,user.info.stats,video.list,video.upload",response_type:"code",
 redirect_uri:"https://khuongdp1402.github.io/denkhuya/callback.html",state:st});
 location.href="https://www.tiktok.com/v2/auth/authorize/?"+q.toString();};
 </script>
