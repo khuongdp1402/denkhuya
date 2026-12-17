@@ -2,6 +2,14 @@
 <title>Đèn khuya · DK Studio Uploader</title><link rel="stylesheet" href="style.css"></head><body><main><nav><a href="./">Trang chủ / Home</a><a href="privacy.html">Quyền riêng tư / Privacy</a><a href="terms.html">Điều khoản / Terms</a></nav>
 <h1>Đèn khuya</h1><p class="sub">Những trang chữ nhẹ nhàng cho người trẻ sống xa nhà.</p>
 <p><strong>DK Studio Uploader</strong> là công cụ cá nhân của chủ kênh TikTok Đèn khuya. Công cụ tạo bài ảnh do chính chủ kênh soạn và gửi vào <strong>hộp nháp TikTok</strong> của tài khoản đó. Chủ kênh tự xem lại và tự bấm đăng trong ứng dụng TikTok. Công cụ không đăng công khai thay người dùng và không dùng cho tài khoản của người khác.</p>
+<p style="margin:28px 0"><a id="connect" href="#" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#111;color:#fff;text-decoration:none;font-weight:600">Kết nối TikTok / Connect TikTok</a></p>
+<script>
+document.getElementById("connect").onclick=function(e){e.preventDefault();
+const st=crypto.getRandomValues(new Uint32Array(4)).join("-");sessionStorage.setItem("tt_state",st);
+const q=new URLSearchParams({client_key:"sbawmxk50jbhbin3ne",scope:"user.info.basic,video.upload",response_type:"code",
+redirect_uri:"https://khuongdp1402.github.io/denkhuya/callback.html",state:st});
+location.href="https://www.tiktok.com/v2/auth/authorize/?"+q.toString();};
+</script>
 <div class="lang"><h2>English</h2>
 <p><strong>DK Studio Uploader</strong> is a personal tool used only by the owner of the Đèn khuya TikTok account. It prepares photo posts written by the account owner and sends them to that account's <strong>TikTok inbox as drafts</strong>. The owner reviews and publishes each draft manually in the TikTok app. The tool never publishes on a user's behalf and is not offered to other users.</p></div>
 <footer>© 2026 Đèn khuya · Liên hệ / Contact: <a href="https://github.com/khuongdp1402/denkhuya/issues">github.com/khuongdp1402/denkhuya/issues</a></footer></main></body></html>

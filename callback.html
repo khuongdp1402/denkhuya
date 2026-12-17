@@ -10,7 +10,9 @@
 <div id="err" hidden><p>Không nhận được mã cấp quyền. / Authorization was not completed.</p><p id="errmsg" style="color:#a04040"></p></div>
 <script>
 const p=new URLSearchParams(location.search);const c=p.get("code");
-if(c){document.getElementById("ok").hidden=false;const i=document.getElementById("code");i.value=c+(p.get("state")?"  state="+p.get("state"):"");
+const exp=sessionStorage.getItem("tt_state");
+if(c&&exp&&p.get("state")&&exp!==p.get("state")){document.getElementById("err").hidden=false;document.getElementById("errmsg").textContent="state không khớp / state mismatch";}
+else if(c){document.getElementById("ok").hidden=false;const i=document.getElementById("code");i.value=c+(p.get("state")?"  state="+p.get("state"):"");
 document.getElementById("copy").onclick=async()=>{await navigator.clipboard.writeText(c);document.getElementById("done").textContent="Đã chép / Copied";};
 history.replaceState(null,"",location.pathname);}
 else{document.getElementById("err").hidden=false;document.getElementById("errmsg").textContent=(p.get("error")||"")+" "+(p.get("error_description")||"");}
